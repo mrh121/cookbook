@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodels/recipe_viewmodel.dart';
-import '../widgets/recipe_card.dart';
+import '../widgets/swipeable_recipe_card.dart';
 import '../widgets/category_card.dart';
 import '../widgets/state_widgets.dart';
+import 'recipe_detail_view.dart';
+import 'category_recipes_view.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -28,11 +30,14 @@ class HomeView extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1000),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  'What are we cooking today?',
-                  style: theme.textTheme.headlineLarge,
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'What are we cooking today?',
+                    style: theme.textTheme.headlineLarge,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -44,9 +49,12 @@ class HomeView extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(
-                        'Featured Recipe',
-                        style: theme.textTheme.titleLarge,
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          'Featured Recipe',
+                          style: theme.textTheme.titleLarge,
+                        ),
                       ),
                     ),
                     IconButton(
@@ -58,13 +66,28 @@ class HomeView extends StatelessWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: 6),
+
+                Text(
+                  'Swipe right to save a recipe or tap its bookmark.',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+
                 const SizedBox(height: 12),
 
                 _buildFeaturedRecipe(viewModel),
 
                 const SizedBox(height: 32),
 
-                Text('Browse Categories', style: theme.textTheme.titleLarge),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'Browse Categories',
+                    style: theme.textTheme.titleLarge,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Text(
                   'Find something for every craving.',
@@ -105,12 +128,20 @@ class HomeView extends StatelessWidget {
 
         return LayoutBuilder(
           builder: (context, constraints) {
-            return RecipeCard(
+            return SwipeableRecipeCard(
+              key: ValueKey(recipe.id),
               recipe: recipe,
               heroTag: 'featured-${recipe.id}',
               imageAspectRatio: constraints.maxWidth >= 600 ? 3 / 1 : 4 / 3,
               onTap: () {
-                // Recipe detail navigation will be added later.
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => RecipeDetailView(
+                      recipe: recipe,
+                      heroTag: 'featured-${recipe.id}',
+                    ),
+                  ),
+                );
               },
             );
           },
@@ -140,11 +171,17 @@ class HomeView extends StatelessWidget {
       case LoadStatus.success:
         return LayoutBuilder(
           builder: (context, constraints) {
-            final columns = constraints.maxWidth >= 800
+            final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
+
+            final availableWidth = constraints.maxWidth / textScale;
+
+            final columns = availableWidth >= 800
                 ? 4
-                : constraints.maxWidth >= 500
+                : availableWidth >= 500
                 ? 3
-                : 2;
+                : availableWidth >= 300
+                ? 2
+                : 1;
 
             final cardWidth =
                 (constraints.maxWidth - (columns - 1) * 12) / columns;
@@ -154,11 +191,17 @@ class HomeView extends StatelessWidget {
               runSpacing: 12,
               children: viewModel.categories.map((category) {
                 return SizedBox(
+                  key: ValueKey(category.id),
                   width: cardWidth,
                   child: CategoryCard(
                     category: category,
                     onTap: () {
-                      // Category navigation will be added later.
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              CategoryRecipesView(categoryName: category.name),
+                        ),
+                      );
                     },
                   ),
                 );
