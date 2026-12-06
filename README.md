@@ -25,7 +25,7 @@ Cookbook implements swipe gestures using Flutter's Dismissible widget. The main 
 
 ## Screenshots
 
-The following screenshots demonstrate Cookbook running natively on an iPhone 18 Pro simulator.
+The following screenshots demonstrate Cookbook running on an iPhone 18 Pro simulator.
 
 | Discover | Search |
 | :---: | :---: |
@@ -144,10 +144,9 @@ Cookbook's saved recipes are serialized into JSON and persist locally using Shar
 
 ### Prerequisites
 
-- Flutter SDK
-- Dart SDK compatible with the pubspec.yaml
-- A supported development space
-- An iOS device, Android device, emulator, simulator, or Chrome
+- Flutter SDK and compatible Dart SDK
+- Xcode
+- An iOS device, emulator, simulator, or Chrome
 - Internet access for recipe discovery and search
 
 ### Installation
@@ -178,10 +177,6 @@ To run the web version in Chrome:
 
 ### Building the Application
 
-Android:
-
-    flutter build apk
-
 iOS simulator:
 
     flutter build ios --simulator
@@ -207,8 +202,4 @@ Expected result:
 Run static analysis:
 
     flutter analyze
-
-Format the source code:
-
-    dart format lib test
 
