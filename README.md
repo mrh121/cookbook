@@ -273,15 +273,17 @@ The interface includes:
 
 ## Screenshots
 
-Application screenshots will be added following final mobile
-device verification.
+The following screenshots demonstrate Cookbook running natively
+on an iPhone 18 Pro simulator.
 
 | Discover | Search |
-| --- | --- |
-| Featured recipes and category browsing | Recipe search and filtering |
+| :---: | :---: |
+| <img src="docs/screenshots/discover.png" width="280" alt="Discover screen"> | <img src="docs/screenshots/search.png" width="280" alt="Recipe search screen"> |
+| Featured recipes and category browsing | Recipe search by name and ingredient |
 
 | Recipe Details | My Cookbook |
-| --- | --- |
+| :---: | :---: |
+| <img src="docs/screenshots/recipe_details.png" width="280" alt="Recipe details screen"> | <img src="docs/screenshots/my_cookbook.png" width="280" alt="Saved cookbook screen"> |
 | Ingredients and cooking instructions | Personal saved recipe collection |
 
 ## Project Structure
